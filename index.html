@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavya Premkumar | AR/VR Developer & 3D Designer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --vr-color: #00d4ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            background-color: #0f0f1a;
+            color: #ffffff;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* AR/VR Background Animation */
+        #vr-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            overflow: hidden;
+        }
+        
+        .vr-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            transform: rotateX(60deg);
+            top: -50%;
+            left: -50%;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: rotateX(60deg) translateY(0); }
+            100% { transform: rotateX(60deg) translateY(50px); }
+        }
+        
+        .vr-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--vr-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--vr-color);
+            animation: floatParticle 15s infinite linear;
+        }
+        
+        @keyframes floatParticle {
+            0% { 
+                transform: translateY(100vh) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(15, 15, 26, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--vr-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: #ddd !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--vr-color) !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--vr-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .vr-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        .vr-icon-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .vr-icon {
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            position: relative;
+            z-index: 2;
+            background: rgba(26, 26, 46, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .vr-icon i {
+            font-size: 5rem;
+            color: var(--vr-color);
+            margin-bottom: 20px;
+        }
+        
+        .vr-icon h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .vr-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--vr-color));
+            opacity: 0.3;
+            filter: blur(20px);
+            z-index: 1;
+            animation: pulseEffect 3s infinite alternate;
+        }
+        
+        @keyframes pulseEffect {
+            0% { opacity: 0.2; transform: scale(0.98); }
+            100% { opacity: 0.4; transform: scale(1.02); }
+        }
+        
+        /* Sections */
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--vr-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Cards */
+        .vr-card {
+            background: rgba(26, 26, 46, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            height: 100%;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .vr-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            border: none;
+        }
+        
+        /* Skills */
+        .skill-badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--vr-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin: 8px 5px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .skill-badge:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Timeline for Education */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--vr-color));
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--vr-color);
+            box-shadow: 0 0 10px var(--vr-color);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: rgba(26, 26, 46, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        
+        .form-control:focus {
+            border-color: var(--vr-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 212, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-vr {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-vr:hover {
+            background: linear-gradient(90deg, var(--secondary-color), var(--vr-color));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(15, 15, 26, 0.9);
+            color: white;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--vr-color));
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .vr-icon-container {
+                margin-top: 50px;
+                max-width: 300px;
+            }
+            
+            .vr-icon {
+                height: 250px;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AR/VR Background Animation -->
+    <div id="vr-background">
+        <div class="vr-grid"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Kavya Premkumar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto">
+                    <div class="hero-content text-center">
+                        <span class="vr-badge"><i class="fas fa-vr-cardboard me-2"></i>AR/VR Developer & 3D Designer</span>
+                        <h1>Kavya Premkumar</h1>
+                        <h3 class="mb-4" style="color: var(--vr-color);">Computer Science Student</h3>
+                        <p class="lead">A passionate and curious Computer Science student with hands-on experience in AR/VR development, 3D modeling, and programming. Skilled in tools like Unity, Blender, and Vuforia.</p>
+                        <p>Known for being a quick learner, effective communicator, and proactive team player. I am eager to explore innovative technologies and continuously grow through practical learning and collaboration.</p>
+                        <div class="mt-4">
+                            <a href="#contact" class="btn btn-vr btn-lg me-3"><i class="fas fa-envelope me-2"></i>Contact Me</a>
+                            <a href="#projects" class="btn btn-outline-light btn-lg"><i class="fas fa-cube me-2"></i>View Projects</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VR Icon Section -->
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="vr-icon-container">
+                        <div class="vr-effect"></div>
+                        <div class="vr-icon">
+                            <i class="fas fa-cube"></i>
+                            <h4>3D Modeling</h4>
+                            <p>Blender Expert</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="vr-icon-container">
+                        <div class="vr-effect"></div>
+                        <div class="vr-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                            <h4>AR/VR Development</h4>
+                            <p>Unity Certified</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="vr-icon-container">
+                        <div class="vr-effect"></div>
+                        <div class="vr-icon">
+                            <i class="fas fa-code"></i>
+                            <h4>Programming</h4>
+                            <p>C, Java, Python</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section class="section-padding" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Skills</h2>
+            </div>
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="vr-card p-4">
+                        <h4 class="mb-4" style="color: var(--vr-color);"><i class="fas fa-code me-2"></i>Programming & Development</h4>
+                        <div>
+                            <span class="skill-badge">C Programming</span>
+                            <span class="skill-badge">Java (Basic)</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">DBMS (Basic)</span>
+                            <span class="skill-badge">HTML</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-cube me-2"></i>AR/VR & 3D Tools
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap">
+                                <span class="skill-badge">Unity</span>
+                                <span class="skill-badge">Blender</span>
+                                <span class="skill-badge">Vuforia</span>
+                                <span class="skill-badge">3D Modeling</span>
+                                <span class="skill-badge">AR Development</span>
+                                <span class="skill-badge">VR Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-comments me-2"></i>Soft Skills
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap">
+                                <span class="skill-badge">Effective Communication</span>
+                                <span class="skill-badge">Leadership</span>
+                                <span class="skill-badge">Curiosity</span>
+                                <span class="skill-badge">Adaptability</span>
+                                <span class="skill-badge">Quick Learner</span>
+                                <span class="skill-badge">Team Player</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="vr-card p-4">
+                        <h4 class="mb-4" style="color: var(--vr-color);"><i class="fas fa-language me-2"></i>Languages</h4>
+                        <div>
+                            <span class="skill-badge">Baduga</span>
+                            <span class="skill-badge">English</span>
+                            <span class="skill-badge">Tamil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education & Certificates -->
+    <section class="section-padding" id="education" style="background: rgba(15, 15, 26, 0.7);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Education & Certifications</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-5">
+                    <div class="vr-card h-100 p-4">
+                        <h3 class="mb-4" style="color: var(--vr-color);"><i class="fas fa-graduation-cap me-2"></i>Education</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h5>Bachelor of Computer Science (2023-2026)</h5>
+                                <p class="text-light">PSGR Krishnammal College for Women</p>
+                                <p><strong>CGPA:</strong> 8.6%</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>Higher Secondary (2022-2023)</h5>
+                                <p class="text-light">St. Joseph's Convent Anglo Indian Girl's Hr.Sec School, Coonoor</p>
+                                <p><strong>Percentage:</strong> 75%</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5>Secondary School (2021-2022)</h5>
+                                <p class="text-light">Sivasailam Chamraj Hr.Sec School, Chamraj</p>
+                                <p><strong>Status:</strong> All Pass</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-5">
+                    <div class="vr-card h-100 p-4">
+                        <h3 class="mb-4" style="color: var(--vr-color);"><i class="fas fa-certificate me-2"></i>Certifications</h3>
+                        <div class="vr-card mb-3" style="background: rgba(0, 212, 255, 0.1);">
+                            <div class="card-body">
+                                <h5><i class="fas fa-award me-2"></i>Unity Certified Associate (UCA)</h5>
+                                <p class="mb-0">Official Unity certification demonstrating proficiency in Unity development</p>
+                            </div>
+                        </div>
+                        <div class="vr-card mb-3" style="background: rgba(0, 212, 255, 0.1);">
+                            <div class="card-body">
+                                <h5><i class="fas fa-robot me-2"></i>RPA Basics and Introduction to UiPath</h5>
+                                <p class="mb-0">Coursera certification in Robotic Process Automation fundamentals</p>
+                            </div>
+                        </div>
+                        <div class="vr-card" style="background: rgba(0, 212, 255, 0.1);">
+                            <div class="card-body">
+                                <h5><i class="fas fa-cogs me-2"></i>Automation Techniques in RPA</h5>
+                                <p class="mb-0">Coursera certification covering advanced RPA automation techniques</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section class="section-padding" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Projects & Experience</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-id-card me-2"></i>AR Business Card
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">InnoTech Expo 2025</h5>
+                            <p class="card-text">Developed an interactive AR Business Card showcased at the InnoTech Expo 2025, combining traditional networking with augmented reality technology.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-vr me-1">Unity</span>
+                                <span class="badge bg-vr me-1">AR</span>
+                                <span class="badge bg-vr">Vuforia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-file-medical me-2"></i>Conference Paper Presentation
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">AR/VR/MR in Healthcare & Medical Training</h5>
+                            <p class="card-text">Presented research paper on the application of AR, VR, and Mixed Reality technologies in dentistry and medical training at a national conference in 2025.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-vr me-1">Research</span>
+                                <span class="badge bg-vr me-1">Healthcare Tech</span>
+                                <span class="badge bg-vr">Presentation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-briefcase me-2"></i>Internship Experience
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Appsville Software</h5>
+                            <p class="card-text">Currently pursuing internship focusing on 3D design using Blender. Gaining practical experience in 3D modeling, texturing, and animation for various applications.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-vr me-1">Blender</span>
+                                <span class="badge bg-vr me-1">3D Design</span>
+                                <span class="badge bg-vr">Internship</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-hospital me-2"></i>Hospital Management System
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">DBMS Project</h5>
+                            <p class="card-text">Developed a comprehensive Hospital Management System database project, implementing efficient data management, patient records, appointment scheduling, and billing systems.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-vr me-1">DBMS</span>
+                                <span class="badge bg-vr me-1">Database Design</span>
+                                <span class="badge bg-vr">SQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="vr-card h-100">
+                        <div class="card-header">
+                            <i class="fas fa-cubes me-2"></i>3D Modeling Portfolio
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Blender Projects</h5>
+                            <p class="card-text">Created various 3D models, animations, and scenes using Blender, showcasing skills in modeling, texturing, lighting, and rendering for AR/VR applications and visualizations.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-vr me-1">3D Modeling</span>
+                                <span class="badge bg-vr me-1">Texturing</span>
+                                <span class="badge bg-vr">Animation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" id="message" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-vr w-100"><i class="fas fa-paper-plane me-2"></i>Send Message</button>
+                        </form>
+                        <div id="formMessage" class="mt-3" style="display: none;"></div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="row mt-5">
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="vr-card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-phone fa-2x mb-3" style="color: var(--vr-color);"></i>
+                                    <h5>Phone</h5>
+                                    <p>8825873051</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="vr-card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-envelope fa-2x mb-3" style="color: var(--vr-color);"></i>
+                                    <h5>Email</h5>
+                                    <p>Kayyapremkumar23@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="vr-card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-map-marker-alt fa-2x mb-3" style="color: var(--vr-color);"></i>
+                                    <h5>Location</h5>
+                                    <p>2/8c, Bellada Village, Melur Po, The Nilgiris-643221</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h3 class="mb-4">Kavya Premkumar</h3>
+                    <p class="mb-4">AR/VR Developer | 3D Designer | Computer Science Student</p>
+                    <div class="social-links mb-4">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p class="mb-0">&copy; 2025 Kavya Premkumar. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create VR particles
+        document.addEventListener('DOMContentLoaded', function() {
+            const vrBackground = document.getElementById('vr-background');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('vr-particle');
+                
+                const size = Math.random() * 6 + 2;
+                const x = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${x}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                vrBackground.appendChild(particle);
+            }
+            
+            // Add custom badge color
+            const style = document.createElement('style');
+            style.textContent = `
+                .badge.bg-vr {
+                    background: linear-gradient(90deg, var(--primary-color), var(--vr-color));
+                    color: white;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real implementation, you would send this data to a server
+                // For this demo, we'll just show a success message
+                formMessage.innerHTML = `
+                    <div class="alert alert-success" style="background: rgba(0, 212, 255, 0.1); border-color: var(--vr-color); color: white;">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Thank you, ${name}! Your message has been sent successfully. I'll get back to you soon.
+                    </div>
+                `;
+                formMessage.style.display = 'block';
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Scroll to show the message
+                formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '0.5rem 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.5)';
+                } else {
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
